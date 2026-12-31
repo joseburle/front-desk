@@ -542,6 +542,9 @@ async function testMic(on_, bar_, b) {
   look__();
 }
 
+// speech recognition takes a while to start, so it starts with the window when the microphone is allowed
+micState().then(s => s === 'granted' && post('/api/listen').catch(() => {}));
+
 /* --- keys --- */
 addEventListener('keydown', e => {
   const c = e.ctrlKey || e.metaKey;

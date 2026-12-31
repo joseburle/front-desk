@@ -206,7 +206,7 @@ whatever model you gave Hermes. Mark lanes that run on your PC as `private`: wha
 | "a card cannot go back to work" | set `hermes_python` and `hermes_code` in `lanes.json` (Hermes's own `python.exe` and the folder that holds `hermes_cli`) |
 | "Not checked" | [docs/local-models.md](docs/local-models.md) |
 | The dispatcher does not know a project | `python make_dispatcher.py`, then New chat |
-| The microphone does nothing | Settings, Voice says whether the browser allows it and has a test; then `logs\board-ears.log` |
+| The microphone does nothing | Settings, Voice says whether the browser allows it and has a test; then `logs\board-ears.log`, which also has the time each recording took |
 
 ## More
 

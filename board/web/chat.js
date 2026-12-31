@@ -13,6 +13,7 @@ let talk = { busy: false },
   hint = '',
   since = 0,
   ear = null,
+  heard = 0, // when this recording, or the writing down of it, began
   typing = false;
 const post = async (path, body) => {
   const r = await fetch(path, {
@@ -203,8 +204,9 @@ function steps() {
   const g = live?.gpu,
     sec = Math.round((Date.now() - since) / 1000);
   let t = hint.text ?? hint;
-  if (ear === 'writing') t = 'Writing down what you said';
-  else if (ear) t = 'Listening. Stop talking to send, Esc to cancel';
+  const sofar = heard ? Math.round((performance.now() - heard) / 1000) : 0;
+  if (ear === 'writing') t = 'Writing down what you said' + (sofar > 2 ? `, ${span(sofar)}` : '');
+  else if (ear) t = heard ? `Listening, ${span(sofar)}. Pause or click the microphone to send, Esc to cancel` : 'Opening the microphone';
   else if (talk.busy) {
     t = talk.ask ? 'Waiting for your answer' : talk.step || 'Answering';
     if (t === 'Thinking' && g) {
@@ -287,9 +289,25 @@ $('#new').onclick = () =>
 /* ---------- voice: you talk, the answer is always written ---------- */
 let rec = null,
   held = false;
+/* Tells speech from the room. The room's level is followed all the time (Edge turns the volume up in a pause), and what is much
+   softer than your voice was a moment ago counts as a pause. now in ms; true = you are talking. */
+function voice() {
+  let room = 0,
+    peak = 0,
+    was = 0;
+  return (rms, now) => {
+    const s = was ? Math.min(0.25, (now - was) / 1000) : 0;
+    was = now;
+    room = !room || rms < room ? Math.max(rms, 0.0015) : room * 1.18 ** s;
+    const loud = rms > Math.max(room * 2.4 + 0.003, peak * 0.2);
+    peak = loud ? Math.max(rms, peak * 0.8 ** s) : peak * 0.9 ** s;
+    return loud;
+  };
+}
 async function listen(hold) {
   if (ear) return;
   ear = 'on';
+  heard = 0;
   held = hold;
   hint = '';
   mic.classList.add('on');
@@ -320,13 +338,14 @@ async function listen(hold) {
     buf = new Float32Array(1024),
     bits = [],
     r = new MediaRecorder(stream),
-    t0 = performance.now();
+    t0 = performance.now(),
+    talks = voice();
   an.fftSize = 1024;
   ac.createMediaStreamSource(stream).connect(an);
   let lv = 0,
     spoke = 0,
     quiet = t0,
-    floor = 0.004;
+    last = t0;
   rec = {
     cancel: false,
     stop(c) {
@@ -337,28 +356,28 @@ async function listen(hold) {
   };
   r.ondataavailable = e => bits.push(e.data);
   r.onstop = async () => {
-    const drop = rec.cancel,
-      mute = !spoke && !held;
+    const drop = rec.cancel;
     rec = null;
     stream.getTracks().forEach(t => t.stop());
     ac.close();
     mic.style.setProperty('--lv', 0);
     agent('dispatcher').perch.style.transform = '';
     mic.classList.remove('on');
-    if (drop || mute) {
+    if (drop) {
       ear = null;
-      hint = drop ? '' : 'I heard nothing. Click the microphone and try again';
+      hint = '';
       steps();
       words();
       return;
     }
     ear = 'writing';
+    heard = performance.now();
     steps();
     words();
     try {
       const d = await post('/api/voice', new Blob(bits, { type: r.mimeType }));
       ear = null;
-      if (!d.text) hint = 'I could not make out any words';
+      if (!d.text) hint = 'I could not make out any words. Click the microphone and try again';
       else if (box.value.trim() || stored('voice') === 'read') {
         box.value = (box.value + ' ' + d.text).trim();
         ready();
@@ -380,20 +399,19 @@ async function listen(hold) {
     for (const v of buf) s += v * v;
     const rms = Math.sqrt(s / buf.length),
       n = performance.now();
-    if (n - t0 < 250) floor = Math.max(0.004, Math.min(rms, 0.02));
-    const loud = rms > floor * 2.6 + 0.004;
-    if (loud) {
-      spoke += 1;
+    if (talks(rms, n) && n - t0 > 120) {
+      spoke += n - last;
       quiet = n;
     }
-    lv += (Math.min(1, rms * 9) - lv) * 0.25;
+    last = n;
+    lv += (Math.min(1, rms * 9) - lv) * 0.45;
     mic.style.setProperty('--lv', (1 + lv * 0.9).toFixed(3));
     agent('dispatcher').perch.style.transform = `scale(${(1 + lv * 0.35).toFixed(3)})`;
-    if ((!held && ((spoke > 12 && n - quiet > 1500) || (spoke <= 12 && n - t0 > 8000))) || n - t0 > 180000)
-      return rec.stop(false);
-    requestAnimationFrame(look);
+    if ((!held && ((spoke > 200 && n - quiet > 1400) || (spoke <= 200 && n - t0 > 12000))) || n - t0 > 180000) rec.stop(false);
+    steps();
   };
-  look();
+  heard = t0;
+  const clock_ = setInterval(() => (rec ? look() : clearInterval(clock_)), 40); // also runs when another window is in front
 }
 let down = 0;
 mic.onpointerdown = e => {
