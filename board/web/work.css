@@ -1,0 +1,323 @@
+/* The work view (work.js), the same in the window and on the phone. Colours come from the page around it. */
+.work {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  --mono: 12.5px/1.55 'Cascadia Mono', Consolas, ui-monospace, monospace;
+}
+.work [hidden] {
+  display: none !important;
+}
+.wk-tabs {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.wk-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 7px;
+  padding: 5px 11px;
+  background: none;
+  color: var(--grey);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.wk-tabs button:hover {
+  color: var(--ink);
+}
+.wk-tabs [aria-pressed='true'] {
+  background: var(--field);
+  color: var(--ink);
+}
+.wk-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.wk-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.wk-pane {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 14px 18px 22px;
+  user-select: text;
+}
+/* live */
+.wk-step {
+  margin: 0 0 14px;
+}
+.wk-step small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--grey);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.wk-step p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.wk-step.k-think p {
+  white-space: pre-wrap;
+  color: var(--grey);
+  font-style: italic;
+}
+.wk-step pre {
+  margin: 0;
+  font: var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.wk-step .cmd {
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--ink);
+}
+.wk-step .cmd::before {
+  content: '> ';
+  color: var(--ok);
+}
+.wk-step .out {
+  padding: 7px 11px 0;
+  color: var(--grey);
+}
+.wk-step.bad .out {
+  color: var(--hot);
+}
+.wk-step.k-read,
+.wk-step.k-tool {
+  margin-bottom: 8px;
+}
+.wk-step.busy small,
+.wk-step.busy .cmd {
+  animation: wk-breathe 1.6s ease-in-out infinite alternate;
+}
+@keyframes wk-breathe {
+  to {
+    opacity: 0.55;
+  }
+}
+.wk-fold:not(.open) {
+  max-height: calc(var(--n) * 1.55em + 14px);
+  overflow: hidden;
+  mask-image: linear-gradient(#000 70%, transparent);
+  cursor: pointer;
+}
+.wk-now {
+  margin: 0;
+  color: var(--grey);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.wk-now.on {
+  color: var(--ok);
+}
+/* changes */
+.wk-diff {
+  display: block;
+  font: var(--mono);
+}
+.wk-diff span {
+  display: block;
+  padding: 0 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.wk-diff .add {
+  background: color-mix(in srgb, var(--ok) 15%, transparent);
+}
+.wk-diff .del {
+  background: color-mix(in srgb, #e5484d 15%, transparent);
+}
+.wk-diff .at {
+  color: var(--grey);
+  margin-top: 6px;
+}
+.wk-repo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 18px 0 8px;
+}
+.wk-repo:first-child {
+  margin-top: 0;
+}
+.wk-repo span {
+  color: var(--ok);
+}
+.wk-repo small,
+.wk-none {
+  color: var(--grey);
+  font-size: 13px;
+}
+.wk-commit {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 4px;
+}
+.wk-commit code {
+  color: var(--grey);
+  font: var(--mono);
+}
+.wk-file,
+.wk-tree button {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: var(--mono);
+  text-align: left;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.wk-file:hover,
+.wk-tree button:hover {
+  background: var(--field);
+}
+.wk-file span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.wk-file em {
+  font-style: normal;
+  color: var(--grey);
+}
+.wk-file em:empty {
+  display: none;
+}
+.wk-file em.A,
+.wk-file .add {
+  color: var(--ok);
+}
+.wk-file em.D,
+.wk-file .del {
+  color: #e5484d;
+}
+.wk-open {
+  margin: 2px 0 12px 8px;
+  border-left: 2px solid var(--line);
+}
+/* files */
+.wk-files {
+  display: grid;
+  grid-template-columns: minmax(180px, 34%) minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+}
+.wk-tree,
+.wk-view {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 10px 8px 20px;
+}
+.wk-tree {
+  border-right: 1px solid var(--line);
+}
+.wk-tree span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wk-tree .dir::before {
+  content: '+';
+  color: var(--grey);
+}
+.wk-tree .dir[aria-expanded='true']::before {
+  content: '-';
+}
+.wk-tree .file {
+  padding-left: 24px;
+}
+.wk-tree .dim {
+  opacity: 0.5;
+}
+.wk-tree .touched span {
+  color: var(--ok);
+}
+.wk-tree [aria-current] {
+  background: var(--field);
+}
+.wk-kids {
+  padding-left: 14px;
+}
+.wk-view {
+  padding: 0 14px 20px;
+}
+.wk-view img {
+  max-width: 100%;
+}
+.wk-name {
+  position: sticky;
+  top: 0;
+  padding: 11px 0 8px;
+  background: var(--pane, var(--bg));
+  overflow-wrap: anywhere;
+}
+.wk-back {
+  display: none;
+}
+.wk-code {
+  margin: 0;
+  font: var(--mono);
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 2;
+}
+@media (max-width: 640px) {
+  .wk-files {
+    display: block;
+    overflow: auto;
+  }
+  .wk-tree {
+    border: 0;
+  }
+  .wk-tree button {
+    padding-block: 9px;
+  }
+  .wk-view,
+  .wk-files.reading .wk-tree {
+    display: none;
+  }
+  .wk-files.reading .wk-view {
+    display: block;
+  }
+  .wk-back {
+    display: inline-block;
+    margin-right: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 12px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+  }
+  .wk-pane {
+    padding-inline: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-step.busy small,
+  .wk-step.busy .cmd {
+    animation: none;
+  }
+}

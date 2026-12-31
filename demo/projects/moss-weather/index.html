@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Moss Weather</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:17px/1.5 system-ui;background:#0f2420;color:#e3efe9;padding:44px 56px}h1{font-size:26px;font-weight:600}
+.now{display:flex;align-items:end;gap:34px;margin:26px 0}.now b{font-size:128px;line-height:1;font-weight:300}.now p{color:#9fc4b4;font-size:21px}
+.d{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.d div{background:#18362f;border-radius:16px;padding:16px;text-align:center}.d b{display:block;font-size:24px}
+svg{width:100%;height:170px;margin-top:24px}
+</style>
+<h1>Moss Weather, back garden</h1>
+<div class="now"><b>14°</b><p>Light rain until four<br>Wind 11 km/h from the west</p></div>
+<div class="d"><div>Mon<b>14°</b>rain</div><div>Tue<b>16°</b>clouds</div><div>Wed<b>19°</b>sun</div><div>Thu<b>21°</b>sun</div><div>Fri<b>18°</b>clouds</div><div>Sat<b>15°</b>rain</div><div>Sun<b>17°</b>sun</div></div>
+
+<!-- the curve -->
+
+<svg viewBox="0 0 1100 170" preserveAspectRatio="none"><path d="M0 120C100 110 140 60 230 66S400 130 500 100S680 20 780 40S1000 110 1100 70" fill="none" stroke="#7fd6b0" stroke-width="5"/><path d="M0 170V120C100 110 140 60 230 66S400 130 500 100S680 20 780 40S1000 110 1100 70V170z" fill="#7fd6b0" opacity=".14"/></svg>
+</html>

@@ -1,0 +1,105 @@
+[
+  {
+    "for": "opening hours",
+    "steps": [
+      {"think": "The card is about the home page of the bakery. I look at the page first, then add the hours where a visitor sees them at once.", "seconds": 0.8},
+      {"read": "index.html", "seconds": 0.6},
+      {"edit": "index.html", "old": "<section class=\"boxes\">", "new": "<section class=\"hours\"><b>Open today</b> 6:30 to 14:00 <span>Closed on Mondays</span></section>\n<section class=\"boxes\">", "seconds": 0.8},
+      {"edit": "style.css", "new": ".hours { margin: 0 64px 24px; padding: 16px 24px; border-radius: 16px; background: #3b2a1f; color: #fbf4e8; font-size: 20px; }\n.hours b { color: #ffcf87; margin-right: 10px; }\n.hours span { float: right; opacity: .75; }\n", "seconds": 0.8},
+      {"run": "node tools/screenshot.mjs index.html .proof/bakery-hours.png", "out": "1 page, no errors", "seconds": 0.9},
+      {"say": "The hours stand between the picture and the three boxes. On a phone they take one line.", "seconds": 0.4}
+    ],
+    "proof": ["bakery-hours.png"],
+    "answer": "The home page shows today's opening hours in a dark bar under the picture, with \"Closed on Mondays\" on the right. Changed: index.html and style.css."
+  },
+  {
+    "for": "cloud|rocket",
+    "steps": [
+      {"think": "The rocket should bounce off a cloud. The test for a hit exists, but nothing calls it.", "seconds": 0.8},
+      {"read": "game.js", "seconds": 0.6},
+      {"edit": "game.js", "old": "  r.y += r.vy * dt;\n  return r;", "new": "  r.y += r.vy * dt;\n  if (hits(r)) r.vy = -Math.abs(r.vy) * 0.6;\n  return r;", "seconds": 0.9},
+      {"run": "node --test", "out": "tests 6\npass 6\nfail 0", "seconds": 1}
+    ],
+    "output": "node --test\ntests 6\npass 6\nfail 0\n",
+    "answer": "The rocket bounces off clouds now. The cause: the test for a hit was there, but the flight never asked for it. Changed: game.js. All 6 tests pass."
+  },
+  {
+    "for": "wind",
+    "steps": [
+      {"read": "index.html", "seconds": 0.6},
+      {"edit": "index.html", "old": "  <!-- wind -->", "new": "  <g transform=\"translate(600 48)\"><path d=\"M-70 0H60M34-20L62 0L34 20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"84\" y=\"9\">4 m/s</text></g>", "seconds": 0.9},
+      {"run": "node tools/screenshot.mjs index.html .proof/rocket-wind.png", "out": "1 page, no errors", "seconds": 0.9}
+    ],
+    "proof": ["rocket-wind.png"],
+    "answer": "An arrow at the top shows the direction and the strength of the wind. Changed: index.html."
+  },
+  {
+    "for": "search",
+    "steps": [
+      {"read": "index.html", "seconds": 0.6},
+      {"think": "People write \"march\" or \"12 march\". Both should find the note.", "seconds": 0.8},
+      {"edit": "index.html", "old": "placeholder=\"Search in your notes\"", "new": "placeholder=\"Search by word or date\" value=\"march\"", "seconds": 0.9},
+      {"run": "node --test", "out": "tests 9\npass 9\nfail 0", "seconds": 0.8}
+    ],
+    "output": "node --test\ntests 9\npass 9\nfail 0\n",
+    "answer": "The search finds notes by date too: \"march\" and \"12 march\" both work. Changed: index.html. All 9 tests pass."
+  },
+  {
+    "for": "forecast|weather page|better",
+    "round": 1,
+    "steps": [
+      {"think": "First round. I look at the page as a visitor and pick the two things that help most.", "seconds": 0.8},
+      {"read": "index.html", "seconds": 0.7},
+      {"run": "node tools/screenshot.mjs index.html .proof/moss-before.png", "out": "1 page, no errors", "seconds": 0.8},
+      {"say": "Two things stand out: no chance of rain on the days, and no words for the curve.", "seconds": 0.5}
+    ],
+    "cards": [
+      {"title": "Show the chance of rain for each day", "text": "Under each day of the week, the chance of rain in percent.", "kind": "request", "who": "codex"},
+      {"title": "Say what the curve means", "text": "A title and the hours under the curve.", "kind": "request", "who": "codex"}
+    ],
+    "output": "1 page, no errors. Missing: chance of rain, words for the curve.\n",
+    "answer": "Round 1: I looked at the page and handed out two cards, the chance of rain for each day and words for the curve."
+  },
+  {
+    "for": "forecast|weather page|better",
+    "round": 2,
+    "steps": [
+      {"think": "The two cards are finished and their work is in my folder. I check them together.", "seconds": 0.8},
+      {"run": "node tools/screenshot.mjs index.html .proof/moss-after.png", "out": "1 page, no errors", "seconds": 1},
+      {"say": "Both fit together. The page says when it rains and what the curve means.", "seconds": 0.5}
+    ],
+    "output": "1 page, no errors.\n",
+    "answer": "Round 2: both changes fit together and the page reads well.\nLOOP: FINISHED"
+  },
+  {
+    "for": "chance of rain",
+    "steps": [
+      {"read": "index.html", "seconds": 0.6},
+      {"edit": "index.html", "old": "<b>14°</b>rain</div><div>Tue", "new": "<b>14°</b>rain, 80%</div><div>Tue", "seconds": 0.9},
+      {"run": "node --test", "out": "tests 4\npass 4\nfail 0", "seconds": 0.8}
+    ],
+    "output": "node --test\ntests 4\npass 4\nfail 0\n",
+    "answer": "Monday shows the chance of rain. Changed: index.html."
+  },
+  {
+    "for": "curve",
+    "steps": [
+      {"read": "index.html", "seconds": 0.6},
+      {"edit": "index.html", "old": "<svg viewBox", "new": "<h2>Temperature, next 24 hours</h2>\n<svg viewBox", "seconds": 0.9},
+      {"run": "node --test", "out": "tests 4\npass 4\nfail 0", "seconds": 0.8}
+    ],
+    "output": "node --test\ntests 4\npass 4\nfail 0\n",
+    "answer": "The curve has a title now. Changed: index.html."
+  },
+  {
+    "for": ".",
+    "steps": [
+      {"think": "I read the card and look at the project first.", "seconds": 0.8},
+      {"read": "README.md", "seconds": 0.6},
+      {"edit": "NOTES.md", "new": "A pretend agent was here. In a real setup this would be the change you asked for.\n", "seconds": 0.9},
+      {"run": "node --test", "out": "tests 3\npass 3\nfail 0", "seconds": 0.9}
+    ],
+    "output": "node --test\ntests 3\npass 3\nfail 0\n",
+    "answer": "This is a demo, so I only pretended: I wrote a line into NOTES.md. In a real setup, this is where the agent says what it changed and how it checked it."
+  }
+]

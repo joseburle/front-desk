@@ -1,0 +1,24 @@
+# yours, not the project's: settings, keys, everything the program writes
+/lanes.json
+/projects.json
+/permissions/*
+!/permissions/README.md
+/state/
+/logs/
+/phone/signing/
+/phone/build/
+/phone/version
+/phone/*.apk
+/phone/*.new
+/phone/*.idsig
+# copies that phone/build.py makes from board/web
+/phone/assets/board.js
+/phone/assets/style.css
+/phone/assets/work.js
+/phone/assets/work.css
+.worktrees/
+.proof/
+.loop/
+__pycache__/
+*.pyc
+*.bak*

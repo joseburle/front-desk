@@ -1,0 +1,4 @@
+name: front-desk-lanes
+label: Front Desk lanes
+version: "1.0.0"
+description: Hands kanban cards to the coding agents on this PC (Codex, Claude Code, Antigravity, a local model).

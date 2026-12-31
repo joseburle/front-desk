@@ -1,0 +1,54 @@
+{
+  "hermes_exe": "",
+  "hermes_home": "",
+  "port": 8941,
+  "max_minutes": 90,
+  "default_lane": "codex",
+
+  "switcher": "",
+  "may_replace": [],
+  "checker_url": "",
+  "checker_model": "",
+  "speech_python": "",
+  "dispatcher_follows": false,
+  "model_names": {},
+  "too_small": [],
+
+  "lanes": {
+    "codex": {
+      "good_for": "the default for coding: features, bugs, refactors, code review",
+      "about": "cloud, uses the user's OpenAI account",
+      "exe": ["codex", "%LOCALAPPDATA%\\OpenAI\\Codex\\bin\\*\\codex.exe"],
+      "args": ["exec", "-c", "model_reasoning_summary=auto", "--sandbox", "workspace-write", "--skip-git-repo-check", "-C", "{ws}", "-o", "{last}", "-"],
+      "full_args": ["exec", "-c", "model_reasoning_summary=auto", "--sandbox", "danger-full-access", "--skip-git-repo-check", "-C", "{ws}", "-o", "{last}", "-"]
+    },
+    "claude": {
+      "good_for": "hard design problems, large or subtle changes, writing",
+      "about": "cloud, uses the user's Anthropic account. If the user names a model, set the card's `model`; if they name an effort, add a line \"Effort: high\" to the card",
+      "only_when_named": true,
+      "rules": true,
+      "exe": ["claude", "%USERPROFILE%\\.local\\bin\\claude.exe", "%APPDATA%\\Claude\\claude-code\\*\\*\\claude.exe"],
+      "args": ["--print", "--permission-mode", "acceptEdits", "--thinking-display", "summarized"],
+      "full_args": ["--print", "--permission-mode", "bypassPermissions", "--thinking-display", "summarized"]
+    },
+    "antigravity": {
+      "good_for": "web interfaces, a second opinion, long documents",
+      "about": "cloud, uses the user's Google account",
+      "only_when_named": true,
+      "exe": ["agy", "%LOCALAPPDATA%\\agy\\bin\\agy.exe"],
+      "args": ["--sandbox", "--mode", "accept-edits", "--print", "{prompt}"],
+      "full_args": ["--dangerously-skip-permissions", "--print", "{prompt}"]
+    },
+    "local": {
+      "off": "Not set up. See docs/local-models.md",
+      "good_for": "private or simple work, bulk edits, drafts",
+      "about": "free and private: a model on this PC, run by Hermes",
+      "private": true,
+      "exe": "hermes",
+      "slot": "gpu",
+      "gpu_model": "the-id-of-your-model",
+      "args": ["-p", "default", "chat", "-Q", "-q", "{prompt}"],
+      "full_args": ["-p", "default", "chat", "--yolo", "-Q", "-q", "{prompt}"]
+    }
+  }
+}

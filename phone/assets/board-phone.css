@@ -1,0 +1,299 @@
+/* Only what differs from the window (style.css). */
+:root {
+  --head: 38px;
+}
+body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#strip {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 52px;
+  display: flex;
+  padding: 4px 8px 0;
+}
+#crew {
+  flex: 8;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  padding: 0;
+  border: 0;
+  gap: 0;
+}
+#head {
+  flex: 1;
+  padding: 0;
+  display: block;
+}
+#strip .row {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  height: 48px;
+  gap: 0;
+}
+#strip .row > div:last-child {
+  display: none;
+}
+#say {
+  position: absolute;
+  inset: 52px 0 auto 0;
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  height: 22px;
+  color: var(--grey);
+}
+#say b {
+  color: var(--hot);
+}
+#stage {
+  inset: 78px 0 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+#cols {
+  padding: 0 0 4px;
+}
+.col {
+  padding-top: 10px;
+}
+#scroll {
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.halt {
+  display: none;
+}
+@media (orientation: landscape) {
+  #strip {
+    height: 42px;
+    padding-right: 190px;
+  }
+  #strip .row {
+    grid-template-columns: 42px auto;
+    height: 42px;
+  }
+  #strip .row > div:last-child {
+    display: block;
+    align-self: center;
+  }
+  #strip .row b {
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #strip .row span {
+    display: none;
+  }
+  #say {
+    inset: 11px 12px auto auto;
+  }
+  #stage {
+    top: 44px;
+  }
+}
+@media (orientation: landscape) and (max-width: 1100px) {
+  #strip .row {
+    grid-template-columns: 1fr;
+  }
+  #strip .row > div:last-child {
+    display: none;
+  }
+}
+.hid {
+  pointer-events: none;
+}
+.allb {
+  display: none;
+}
+#bar > svg,
+#gear {
+  display: none;
+}
+#bar b {
+  display: none;
+}
+/* upright */
+.tall {
+  --pane: light-dark(#fbfbfa, #0f100f);
+  --field: light-dark(#f0f0ed, #161716);
+  --card: light-dark(#fff, #1f201f);
+  --line: light-dark(#dfdfda, #282a28);
+}
+.tall #bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 0 14px;
+}
+.tall #bar > svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+.tall #bar > div {
+  flex: 1;
+  min-width: 0;
+}
+.tall #bar b {
+  display: block;
+  font-size: 19px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.tall #say {
+  position: static;
+  height: auto;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tall #say b {
+  display: inline;
+  font-size: inherit;
+  font-weight: 600;
+}
+.tall #gear {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: none;
+  color: var(--grey);
+}
+#gear svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.tall #strip {
+  inset: 58px 10px auto;
+  height: 54px;
+  padding: 3px 4px 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--pane);
+}
+.tall #stage {
+  inset: 120px 0 0 0;
+}
+.tall #fields {
+  display: none;
+}
+.tall #scroll {
+  inset: 0;
+  overflow-x: hidden;
+}
+.tall .col {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 14px 0 16px;
+  height: auto;
+  align-items: flex-start;
+  transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.tall .col::before,
+.tall .col::after {
+  inset: 0;
+  border-radius: 14px;
+}
+.tall .col::before {
+  background: var(--pane);
+}
+.tall .col > :is(h2, .num, .colfold) {
+  height: 42px;
+  line-height: 42px;
+  margin: 0;
+}
+.tall .col h2 {
+  font-size: 15px;
+}
+.tall .num {
+  font-size: 15px;
+}
+.tall .col.none h2 {
+  color: var(--grey);
+  font-weight: 500;
+}
+.tall .col.none .colfold {
+  visibility: hidden;
+}
+.tall .colfold {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--grey);
+}
+.tall .colfold svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-90deg);
+}
+.tall .folded .colfold svg {
+  transform: rotate(180deg);
+}
+.tall .allb:not([hidden]) {
+  display: block;
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--grey);
+  font: inherit;
+  font-size: 13.5px;
+}
+.tall .card {
+  height: 92px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: linear-gradient(var(--card), color-mix(in srgb, var(--card) 62%, var(--field)));
+}
+.tall .card .ttl {
+  font-size: 15px;
+}
+.tall .card .who,
+.tall .card .ft,
+.tall .card .do {
+  font-size: 12.5px;
+}
+.tall .card.busy::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  bottom: 0;
+  width: 34%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ok);
+  animation: along 2.6s ease-in-out infinite alternate;
+}
+@keyframes along {
+  to {
+    transform: translateX(170%);
+  }
+}

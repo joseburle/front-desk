@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Front Desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Ccircle r='22' fill='%23f08a3c'/%3E%3Cpath d='M-11 6a11 11 0 0 1 22 0zM-13 10h26M0-6v-4' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/work.css">
+<link rel="stylesheet" href="/shell.css">
+</head>
+<body>
+<header id="top">
+  <h1><svg viewBox="-24 -24 48 48" aria-hidden="true"><rect x="-22" y="-22" width="44" height="44" rx="13" fill="#f08a3c"/><path d="M-11 7a11 11 0 0 1 22 0zM-13 11h26M0-5v-4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Front Desk</h1>
+  <button id="find-open" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span>Search projects, files and cards</span><kbd>Ctrl K</kbd></button>
+  <div id="top-right">
+    <button class="btn main" type="button" data-new title="New card (N)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New card</button>
+    <button id="wait-open" type="button" popovertarget="waits"><i></i><span>Nothing waits for you</span></button>
+  </div>
+</header>
+<div id="waits" popover></div>
+
+  <nav id="nav" aria-label="Main">
+    <a href="#map" data-v="map"><svg viewBox="0 0 24 24"><path d="M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3"/></svg><span>Map</span></a>
+    <a href="#board" data-v="board"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z"/></svg><span>Board</span></a>
+    <a href="#projects" data-v="projects"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v10H3z"/></svg><span>Projects</span></a>
+    <a href="#projects" data-v="project" id="nav-project" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500l8-4.500M12 12v9"/></svg><span></span></a>
+    <i class="gap"></i>
+    <button type="button" id="phone-open"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></svg><span>Phone</span></button>
+    <button type="button" id="settings-open" title="Settings (Ctrl ,)"><svg viewBox="0 0 24 24"><path d="M10.2 5.6L10.5 3.1L13.5 3.1L13.8 5.6L15.3 6.3L17.2 4.7L19.3 6.8L17.7 8.7L18.4 10.2L20.9 10.5L20.9 13.5L18.4 13.8L17.7 15.3L19.3 17.2L17.2 19.3L15.3 17.7L13.8 18.4L13.5 20.9L10.5 20.9L10.2 18.4L8.7 17.7L6.8 19.3L4.7 17.2L6.3 15.3L5.6 13.8L3.1 13.5L3.1 10.5L5.6 10.2L6.3 8.7L4.7 6.8L6.8 4.7L8.7 6.3z"/><circle cx="12" cy="12" r="2.800"/></svg><span>Settings</span></button>
+    <button type="button" id="rail-fold" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9.500 5v14M16 9.500L13.500 12l2.500 2.500"/></svg><span>Fold the menu</span></button>
+  </nav>
+
+<aside id="panel">
+  <div class="sec" id="crew-h"><button type="button" class="fold-h" data-fold="crew" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M8 10l4 4l4-4"/></svg><b>Agents</b><small id="crew-n"></small></button><button type="button" class="ico" id="panel-fold" title="Fold this panel (Ctrl B)" aria-label="Fold this panel"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9.500 5v14M16 9.500L13.500 12l2.500 2.500"/></svg></button></div>
+  <div id="crew" aria-label="Agents"></div>
+  <section id="desk" aria-label="Chat with the dispatcher">
+    <div id="head"><div class="tools"><button class="ico" id="new" type="button" title="New chat" aria-label="New chat"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.500 4.500a2 2 0 0 1 3 3L9 18zM13 20h7"/></svg></button><button class="ico" id="chat-big" type="button" title="Larger chat" aria-label="Larger chat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><button class="ico" type="button" data-fold="chat" aria-expanded="true" title="Fold the conversation" aria-label="Fold the conversation"><svg viewBox="0 0 24 24"><path d="M8 10l4 4l4-4"/></svg></button></div></div>
+    <div id="log" role="log" tabindex="0" aria-label="Conversation"></div>
+    <div id="ask" hidden></div>
+    <div id="step" role="status"></div>
+    <div id="about" hidden><span></span><button type="button" aria-label="Do not mention what is on the screen">&times;</button></div>
+    <form id="talk">
+      <textarea id="box" rows="1" placeholder="Tell the dispatcher what you need" aria-label="Message"></textarea>
+      <button class="round" type="button" id="mic" aria-label="Talk" title="Click and talk, or hold it down. Holding the space bar works too"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button>
+      <button class="round" id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6l6 6"/></svg></button>
+    </form>
+  </section>
+</aside>
+<div id="grip" role="separator" aria-orientation="vertical" aria-label="Width of the agents and chat" tabindex="0" title="Drag to make this wider or narrower. Double-click for the normal width"></div>
+
+<main id="stage">
+  <section class="view on" id="v-board" aria-label="Board">
+    <div id="bbar"><h2>Board</h2><small id="bsum"></small><i class="gap"></i><div id="board-tools">
+      <button class="btn" id="cols-open" type="button" hidden>Open all columns</button>
+      <select id="day" aria-label="Day to replay" hidden></select>
+      <select id="speed" aria-label="Speed" hidden><option value="1">Normal</option><option value="2">Fast</option><option value="0.4">Slow motion</option></select>
+      <div id="modes" role="group" aria-label="Board view"><button type="button" data-m="live" aria-pressed="true">Live</button><button type="button" data-m="replay" aria-pressed="false">Replay</button><button type="button" data-m="demo" aria-pressed="false">Demo</button></div>
+    </div></div>
+    <div id="fields"><div id="cols"></div></div>
+    <div id="scroll"><div id="room"></div></div>
+    <div id="empty"><h2>No cards yet</h2><p>Tell the dispatcher what you need, by typing or by voice. The card lands here, and an agent flies over to pick it up.</p><div><button class="btn" id="trydemo" type="button">Watch the demo</button></div></div>
+  </section>
+  <section class="view" id="v-map" aria-label="Map"></section>
+  <section class="view" id="v-factory" aria-label="Factory"></section>
+  <section class="view" id="v-projects" aria-label="Projects"></section>
+  <section class="view" id="v-project" aria-label="Project"></section>
+</main>
+
+<footer id="foot"><button type="button" id="f-access"></button><button type="button" id="f-model"></button><i class="gap"></i><div id="say" role="status">Connecting</div></footer>
+<div id="toast" role="status" popover="manual"></div>
+
+<div id="sky" aria-hidden="true"></div>
+<dialog id="dlg" aria-labelledby="dt"><div id="d"></div></dialog>
+<dialog id="settings" aria-label="Settings"></dialog>
+<dialog id="make" aria-label="New card"></dialog>
+<dialog id="phone" aria-label="Phone"></dialog>
+<dialog id="fac" aria-label="New factory"></dialog>
+<dialog id="finder" aria-label="Search"><input id="q" type="text" placeholder="Project, file or command" aria-label="Search" autocomplete="off" spellcheck="false"><div id="hits" role="listbox"></div></dialog>
+<dialog id="viewer" aria-label="Picture" tabindex="-1"><div id="vbar"></div><div id="vbox"></div></dialog>
+
+<script src="/board.js"></script>
+<script src="/chat.js"></script>
+<script src="/projects.js"></script>
+<script src="/work.js"></script>
+<script src="/cards.js"></script>
+<script src="/map.js"></script>
+<script src="/phone.js"></script>
+<script src="/app.js"></script>
+<script src="/shell.js"></script>
+<script src="/extras.js"></script>
+</body>
+</html>

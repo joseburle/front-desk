@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:">
+<title>Front Desk</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/work.css">
+<body>
+<main id="app" hidden>
+  <div id="line" hidden>Your PC cannot be reached. Trying again</div>
+  <section class="page on" id="p-board"><iframe src="/board.html" title="Board"></iframe></section>
+  <section class="page" id="p-home"></section>
+  <section class="page" id="p-chat"><header><span class="blob" id="desk"></span><div><b>Dispatcher</b><small id="step"></small></div><button class="btn" id="fresh">New chat</button></header><div id="log"></div>
+    <form id="talk"><textarea id="box" rows="1" placeholder="Tell the dispatcher what you need" aria-label="Message"></textarea><button type="button" class="round" id="mic" aria-label="Speak"><svg viewBox="0 0 24 24"><path d="M12 4a2.500 2.500 0 0 1 2.500 2.500v5a2.500 2.500 0 0 1-5 0v-5A2.500 2.500 0 0 1 12 4zM6.500 11.500a5.500 5.500 0 0 0 11 0M12 17v3"/></svg></button><button class="round main" id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6l6 6"/></svg></button></form></section>
+  <section class="page" id="p-projects"></section>
+  <nav id="nav">
+    <button data-p="board" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z"/></svg><span>Board</span><i id="badge" hidden></i></button>
+    <button data-p="home"><svg viewBox="0 0 24 24"><path d="M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3"/></svg><span>Today</span></button>
+    <button id="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New card</span></button>
+    <button data-p="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Dispatcher</span></button>
+    <button data-p="projects"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v10H3z"/></svg><span>Projects</span></button>
+  </nav>
+</main>
+<div id="sheets"></div>
+<section id="welcome" hidden></section>
+<div id="toast" role="status"></div>
+<script src="/work.js"></script>
+<script src="/app.js"></script>

@@ -1,0 +1,10 @@
+{
+  "roots": ["%USERPROFILE%\\Projects"],
+  "active_days": 365,
+  "worktree_max_mb": 400,
+  "skip": ["node_modules", "Temp"],
+  "extra": [],
+  "notes": {
+    "my-website": "the public site; the newest work is on the branch develop"
+  }
+}

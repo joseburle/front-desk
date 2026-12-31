@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board</title>
+<!-- The board of the window, with its own flying agents: board.js and style.css are copied from board/web by build.py. -->
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/board-phone.css">
+<body>
+<header id="bar"><svg viewBox="-24 -24 48 48" aria-hidden="true"><rect x="-22" y="-22" width="44" height="44" rx="13" fill="#f08a3c"/><path d="M-11 7a11 11 0 0 1 22 0zM-13 11h26M0-5v-4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><b>Front Desk</b><div id="say" role="status"></div></div>
+  <button type="button" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg></button></header>
+<div id="strip"><div id="head"></div><div id="crew"></div></div>
+<main id="stage"><section class="view on" id="v-board">
+  <div id="fields"><div id="cols"></div></div>
+  <div id="scroll"><div id="room"></div></div>
+  <div id="empty"><h2>No cards yet</h2><p>Press New, or tell the dispatcher what you need. An agent flies over to pick it up.</p></div>
+</section></main>
+<div id="sky" aria-hidden="true"></div>
+<div hidden><div id="modes"></div><select id="day"></select><select id="speed"><option value="1"></option></select><button id="motion"></button><button id="trydemo"></button></div>
+<script src="/board-shim.js"></script>
+<script src="/board.js"></script>
+<script src="/board-phone.js"></script>
